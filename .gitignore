@@ -1,3 +1,17 @@
+# Environment and secrets
 .env
 .venv/
+
+# Python cache
 __pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Local database test file
+/tataplay.db

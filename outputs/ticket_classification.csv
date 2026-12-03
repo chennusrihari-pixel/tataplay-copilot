@@ -1,0 +1,41 @@
+ticket_id,subscriber_id,text,true_category,pred_zero,pred_few
+T0001,TP02169,"Subscriber ID TP02169. Please cancel my subscription, I am shifting abroad. This is urgent.",cancellation,cancellation,cancellation
+T0002,TP01419,Subscriber ID TP01419. The picture is fine but I was charged twice this month and want a refund. This is urgent.,billing,billing,billing
+T0003,TP01581,I am closing the account because the price is too high.,cancellation,cancellation,cancellation
+T0004,TP01501,Subscriber ID TP01501. There is no signal on my set top box after the rain.,signal,signal,signal
+T0005,TP02291,Auto renew took money from my account but the connection is not active.,billing,billing,billing
+T0006,TP01801,"Subscriber ID TP01801. I am planning to stop the service, what is the process?",cancellation,cancellation,cancellation
+T0007,TP01333,The bill shows an extra add-on pack that I never asked for.,billing,plan_change,billing
+T0008,TP01481,My recharge of INR 999 failed but the money was deducted from my card.,billing,billing,billing
+T0009,TP01998,Kindly disconnect my set top box permanently.,cancellation,signal,cancellation
+T0010,TP00113,Can I get HD channels on my current pack?,plan_change,signal,plan_change
+T0011,TP00236,Subscriber ID TP00236. The picture keeps freezing on every channel since this morning. Need a fix immediately.,signal,signal,signal
+T0012,TP01509,Subscriber ID TP01509. Sound is fine but the screen goes black on sports channels.,signal,signal,signal
+T0013,TP01492,I am closing the account because the price is too high.,cancellation,cancellation,cancellation
+T0014,TP00139,"Subscriber ID TP00139. Please remove the add-on pack, I do not use it.",plan_change,plan_change,plan_change
+T0015,TP00322,Subscriber ID TP00322. How can I switch to a cheaper plan? This is urgent.,plan_change,plan_change,plan_change
+T0016,TP02074,Subscriber ID TP02074. The picture keeps freezing on every channel since this morning.,signal,signal,signal
+T0017,TP01832,Subscriber ID TP01832. Please add a regional language pack to my plan.,plan_change,plan_change,plan_change
+T0019,TP01529,Subscriber ID TP01529. The picture keeps freezing on every channel since this morning.,signal,signal,signal
+T0020,TP00153,Subscriber ID TP00153. Auto renew took money from my account but the connection is not active. Please help.,billing,billing,billing
+T0021,TP01984,I want to upgrade to the Standard HD plan from my next cycle. Thanks.,plan_change,plan_change,plan_change
+T0022,TP01941,The bill shows an extra add-on pack that I never asked for.,billing,plan_change,billing
+T0023,TP00259,Subscriber ID TP00259. Can I get HD channels on my current pack?,plan_change,signal,plan_change
+T0024,TP00974,Subscriber ID TP00974. Please add a regional language pack to my plan.,plan_change,plan_change,plan_change
+T0025,TP01607,Subscriber ID TP01607. The picture is fine but I was charged twice this month and want a refund.,billing,billing,billing
+T0026,TP00210,Payment was made yesterday but the subscription is still off.,billing,billing,billing
+T0027,TP00282,Subscriber ID TP00282. I want to close my connection from next month.,cancellation,cancellation,cancellation
+T0028,TP01583,"Please cancel my subscription, I am shifting abroad.",cancellation,cancellation,cancellation
+T0029,TP02107,Subscriber ID TP02107. Payment was made yesterday but the subscription is still off.,billing,billing,billing
+T0030,TP02135,Subscriber ID TP02135. The bill shows an extra add-on pack that I never asked for.,billing,plan_change,billing
+T0031,TP02298,My recharge of INR 999 failed but the money was deducted from my bank account.,billing,billing,billing
+T0032,TP02125,"I was charged twice for the January recharge, please return the extra amount.",billing,billing,billing
+T0033,TP01777,Channels show pixelation every evening and this is the third time I am calling.,signal,signal,signal
+T0034,TP00916,Subscriber ID TP00916. I want to upgrade to the Premium plan from my next cycle.,plan_change,plan_change,plan_change
+T0035,TP00656,My recharge of INR 449 failed but the money was deducted from my bank account.,billing,billing,billing
+T0036,TP00348,Sound is fine but the screen goes black on sports channels. Thanks.,signal,signal,signal
+T0037,TP01960,Subscriber ID TP01960. There is no signal on my set top box after the rain.,signal,signal,signal
+T0038,TP01720,I am closing the account because the price is too high.,cancellation,cancellation,cancellation
+T0039,TP02161,Subscriber ID TP02161. I want to close my connection from next month.,cancellation,cancellation,cancellation
+T0040,TP02201,"Please remove the add-on pack, I do not use it.",plan_change,plan_change,plan_change
+T0041,TP01253,"Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",plan_change,billing,billing
