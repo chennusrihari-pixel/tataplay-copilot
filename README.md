@@ -75,7 +75,7 @@ These results apply to the evaluation dataset and do not guarantee general perfo
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/chennusrihari-pixel/tataplay-copilot.git
 cd tataplay-copilot
 ```
 
