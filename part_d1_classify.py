@@ -12,7 +12,7 @@ LABELS = {"billing", "signal", "plan_change", "cancellation"}
 ROLE = {"system": "system", "human": "user", "ai": "assistant"}
 
 tickets = pd.read_csv("data/raw/tickets.csv")
-tickets = tickets[tickets["text"].str.strip() != "..."].reset_index(drop=True)   # 146 readable
+tickets = tickets[tickets["text"].str.strip() != "..."].reset_index(drop=True)
 examples = pd.read_csv("data/raw/few_shot_examples.csv")
 print("readable tickets:", len(tickets))
 
@@ -21,43 +21,9 @@ STRONG = ("TICKET CLASSIFIER. You are a customer-support agent for a satellite T
           "Your task is to classify each support ticket into exactly one of these four labels: "
           "billing, signal, plan_change, cancellation. "
           "Respond with only the label. Do not create new labels.")
+FEW = STRONG + "\n\nExamples:\n" + "\n".join(
+    f"Ticket: {r.text}\nLabel: {r.label}" for r in examples.itertuples())
 
-FEW = STRONG + """
-
-Classification rules:
-1. Cancellation includes requests to cancel, close, disconnect,
-   or terminate a subscription or connection.
-2. Phrases such as "close my connection from next month"
-   must be classified as cancellation.
-3. Explicit plan upgrades, downgrades, or plan changes
-   must be classified as plan_change.
-4. A recharge that completed successfully is not a billing issue.
-5. If the customer says they do NOT want to cancel,
-   do not classify as cancellation.
-6. No signal or signal loss is signal.
-7. Focus on the customer's main intention.
-
-Important examples:
-
-Ticket: I want to close my connection from next month.
-Label: cancellation
-
-Ticket: Please disconnect my subscription next month.
-Label: cancellation
-
-Ticket: My last recharge went through fine, now I want to move to the Premium plan.
-Label: plan_change
-
-Ticket: I do not want to cancel, but there is no signal since last night.
-Label: signal
-
-Ticket: I want to cancel my subscription because the picture keeps freezing.
-Label: cancellation
-
-Original examples:
-""" + "\n".join(
-    f"Ticket: {r.text}\nLabel: {r.label}" for r in examples.itertuples()
-)
 
 def to_llm(prompt_value):
     """Convert a LangChain prompt value to API messages, call the model, return its text."""
@@ -67,7 +33,7 @@ def to_llm(prompt_value):
 
 def build_chain(system_text):
     """prompt | function | StrOutputParser, as the brief requires."""
-    safe = system_text.replace("{", "{{").replace("}", "}}")     # literal braces, not variables
+    safe = system_text.replace("{", "{{").replace("}", "}}")
     prompt = ChatPromptTemplate.from_messages([("system", safe), ("human", "{ticket}")])
     return prompt | to_llm | StrOutputParser()
 
