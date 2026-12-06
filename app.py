@@ -1,5 +1,4 @@
 
-
 import streamlit as st
 import copilot
 
@@ -33,7 +32,7 @@ page = st.sidebar.radio(
     ]
 )
 
-# Dashboard page
+# 1. Dashboard
 if page == "Dashboard":
 
     st.header("Business Overview")
@@ -42,28 +41,12 @@ if page == "Dashboard":
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric(
-        "Total Subscribers",
-        f"{metrics['total_subscribers']:,}"
-    )
-
-    col2.metric(
-        "Churned Subscribers",
-        f"{metrics['churned_subscribers']:,}"
-    )
-
-    col3.metric(
-        "Active Subscribers",
-        f"{metrics['active_subscribers']:,}"
-    )
-
-    col4.metric(
-        "Average Recharge",
-        f"₹{metrics['average_monthly_recharge']:,.2f}"
-    )
+    col1.metric("Total Subscribers", f"{metrics['total_subscribers']:,}")
+    col2.metric("Churned Subscribers", f"{metrics['churned_subscribers']:,}")
+    col3.metric("Active Subscribers", f"{metrics['active_subscribers']:,}")
+    col4.metric("Average Recharge", f"₹{metrics['average_monthly_recharge']:,.2f}")
 
     st.divider()
-
     st.subheader("Monthly Revenue Overview")
 
     st.metric(
@@ -72,21 +55,17 @@ if page == "Dashboard":
     )
 
     churn_rate = (
-        metrics["churned_subscribers"]
-        / metrics["total_subscribers"]
+        metrics["churned_subscribers"] / metrics["total_subscribers"]
     ) * 100
 
-    st.metric(
-        "Historical Churn Rate",
-        f"{churn_rate:.2f}%"
-    )
+    st.metric("Historical Churn Rate", f"{churn_rate:.2f}%")
 
     st.info(
-        "Use the navigation menu to explore subscriber "
-        "analytics, churn predictions, customer segments "
-        "and support operations."
+        "Use the navigation menu to explore subscriber analytics, "
+        "churn predictions, customer segments and support operations."
     )
 
+# 2. Subscriber Analytics
 elif page == "Subscriber Analytics":
 
     st.header("Subscriber Analytics")
@@ -107,11 +86,12 @@ elif page == "Subscriber Analytics":
     st.metric("Total Records", len(filtered_df))
 
     st.dataframe(
-    filtered_df,
-    width="stretch",
-    hide_index=True
-)
+        filtered_df,
+        width="stretch",
+        hide_index=True
+    )
 
+# 3. Churn Prediction
 elif page == "Churn Prediction":
 
     st.header("Customer Churn Prediction")
@@ -129,49 +109,38 @@ elif page == "Churn Prediction":
     if st.button("Predict Churn"):
 
         if not subscriber_id.strip():
-
             st.warning("Please enter a Subscriber ID.")
 
         else:
-
             result = copilot.predict_churn(
                 subscriber_id.strip().upper()
             )
 
             if result is None:
-
                 st.error("Subscriber ID not found.")
 
             else:
-
                 st.subheader("Prediction Results")
 
                 col1, col2, col3 = st.columns(3)
 
-                col1.metric(
-                    "Subscriber ID",
-                    result["subscriber_id"]
-                )
+                col1.metric("Subscriber ID", result["subscriber_id"])
 
                 col2.metric(
                     "Churn Probability",
                     f"{result['churn_probability'] * 100:.2f}%"
                 )
 
-                col3.metric(
-                    "Risk Status",
-                    result["risk"]
-                )
+                col3.metric("Risk Status", result["risk"])
 
-                st.write(
-                    f"Model Threshold: {result['threshold']}"
-                )
+                st.write(f"Model Threshold: {result['threshold']}")
 
                 if result["risk"] == "Churn Risk":
                     st.warning("This subscriber is at risk of churn.")
                 else:
                     st.success("This subscriber has low churn risk.")
 
+# 4. Customer Segmentation
 elif page == "Customer Segmentation":
 
     st.header("Customer Segmentation")
@@ -192,7 +161,6 @@ elif page == "Customer Segmentation":
         )
 
     st.divider()
-
     st.subheader("Segment Summary")
 
     st.dataframe(
@@ -208,12 +176,9 @@ elif page == "Customer Segmentation":
         segments["segment_name"].tolist()
     )
 
-    customers = copilot.get_segment_subscribers(
-        selected_segment
-    )
+    customers = copilot.get_segment_subscribers(selected_segment)
 
     st.write("Selected Segment:", selected_segment)
-
     st.write("Total Customers:", len(customers))
 
     st.dataframe(
@@ -222,6 +187,7 @@ elif page == "Customer Segmentation":
         hide_index=True
     )
 
+# 5. Revenue Analysis
 elif page == "Revenue Analysis":
 
     st.header("Revenue Analysis")
@@ -248,7 +214,6 @@ elif page == "Revenue Analysis":
     )
 
     st.divider()
-
     st.subheader("Average Revenue at Risk")
 
     st.metric(
@@ -257,7 +222,6 @@ elif page == "Revenue Analysis":
     )
 
     st.divider()
-
     st.subheader("Priority Subscribers")
 
     st.dataframe(
@@ -265,6 +229,8 @@ elif page == "Revenue Analysis":
         width="stretch",
         hide_index=True
     )
+
+# 6. Support Tickets
 elif page == "Support Tickets":
 
     st.header("Support Tickets")
@@ -272,7 +238,15 @@ elif page == "Support Tickets":
     tickets_df = copilot.get_support_tickets().copy()
 
     cat_col = next(
-        (c for c in ["zero_shot", "few_shot", "category", "true_category"] if c in tickets_df.columns),
+        (
+            c for c in [
+                "zero_shot",
+                "few_shot",
+                "category",
+                "true_category"
+            ]
+            if c in tickets_df.columns
+        ),
         None
     )
 
@@ -281,8 +255,15 @@ elif page == "Support Tickets":
 
     if "priority" not in tickets_df.columns:
         if cat_col:
-            tickets_df["priority"] = tickets_df[cat_col].astype(str).str.lower().map(
-                lambda x: "High" if any(k in x for k in ["cancel", "bill"]) else "Normal"
+            tickets_df["priority"] = (
+                tickets_df[cat_col]
+                .astype(str)
+                .str.lower()
+                .map(
+                    lambda x: "High"
+                    if any(k in x for k in ["cancel", "bill"])
+                    else "Normal"
+                )
             )
         else:
             tickets_df["priority"] = "Normal"
@@ -290,10 +271,12 @@ elif page == "Support Tickets":
     col1, col2, col3 = st.columns(3)
 
     col1.metric("Total Tickets", len(tickets_df))
+
     col2.metric(
         "Open Tickets",
         int((tickets_df["status"].astype(str) == "Open").sum())
     )
+
     col3.metric(
         "High Priority",
         int((tickets_df["priority"].astype(str) == "High").sum())
@@ -305,9 +288,18 @@ elif page == "Support Tickets":
 
     if cat_col:
         category_options = ["All"] + sorted(
-            filtered_tickets[cat_col].dropna().astype(str).unique().tolist()
+            filtered_tickets[cat_col]
+            .dropna()
+            .astype(str)
+            .unique()
+            .tolist()
         )
-        category_filter = st.selectbox("Filter by Category", category_options)
+
+        category_filter = st.selectbox(
+            "Filter by Category",
+            category_options
+        )
+
         if category_filter != "All":
             filtered_tickets = filtered_tickets[
                 filtered_tickets[cat_col].astype(str) == category_filter
@@ -320,31 +312,90 @@ elif page == "Support Tickets":
         width="stretch",
         hide_index=True
     )
-from pathlib import Path
 
-def ask_policy(question: str) -> str:
-    # If you already have another policy function in copilot.py, call it here instead.
-    # Fallback: search data/policies/*.txt for matching keywords/lines.
-    policy_dir = Path("data/policies")
-    if not policy_dir.exists():
-        return "Policy directory not found."
+# 7. Policy Assistant
+elif page == "Policy Assistant":
 
-    words = {w.lower() for w in question.split() if len(w) > 3}
-    best_line = ""
-    best_score = 0
-    best_file = ""
+    st.header("Policy Assistant")
 
-    for pfile in sorted(policy_dir.glob("*.txt")):
-        text = pfile.read_text(encoding="utf-8")
-        for sentence in text.split(". "):
-            s_words = {w.lower().strip(".,") for w in sentence.split()}
-            score = len(words & s_words)
-            if score > best_score:
-                best_score = score
-                best_line = sentence.strip()
-                best_file = pfile.name
+    st.write("Ask questions about the available company policies.")
 
-    if best_score == 0 or not best_line:
-        return "I could not find an answer to that question in the policy documents."
+    question = st.text_input(
+        "Enter your policy question",
+        placeholder="Example: What is the cancellation policy?"
+    )
 
-    return f"{best_line}. (Source: {best_file})"
+    if st.button("Ask Policy"):
+
+        if question.strip():
+
+            with st.spinner("Finding policy information..."):
+
+                try:
+                    answer = copilot.ask_policy_question(question)
+
+                    st.subheader("Policy Answer")
+                    st.write(answer)
+
+                except Exception as e:
+                    st.error(f"Unable to answer: {e}")
+
+        else:
+            st.warning("Please enter a question.")
+
+# 8. Retention Briefs
+elif page == "Retention Briefs":
+
+    st.header("Customer Retention Briefs")
+
+    briefs_df = copilot.get_retention_briefs().copy()
+
+    if briefs_df.empty:
+
+        st.warning("No retention briefs found.")
+
+    else:
+
+        # Expand nested brief details into separate columns
+        if "brief" in briefs_df.columns:
+
+            for idx, brief in briefs_df["brief"].items():
+
+                if isinstance(brief, dict):
+
+                    for key, value in brief.items():
+
+                        if key not in briefs_df.columns:
+                            briefs_df.loc[idx, key] = value
+
+            briefs_df = briefs_df.drop(columns=["brief"])
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Total Briefs", len(briefs_df))
+
+        if "status" in briefs_df.columns:
+
+            col2.metric(
+                "Valid Briefs",
+                int((briefs_df["status"] == "valid").sum())
+            )
+
+        else:
+            col2.metric("Valid Briefs", "Not available")
+
+        if "risk_band" in briefs_df.columns:
+
+            col3.metric(
+                "High Risk",
+                int((briefs_df["risk_band"] == "High").sum())
+            )
+
+        st.divider()
+        st.subheader("Retention Recommendations")
+
+        st.dataframe(
+            briefs_df,
+            width="stretch",
+            hide_index=True
+        )
