@@ -13,7 +13,7 @@ An internal Copilot for the retention and support desks, built on fully syntheti
 
 Repository map: `generate_data.py` and `mock_llm.py` (supplied, unmodified); `part_a.py`, `run_queries.py`, `sql/queries.sql`;
 `features.py`, `part_b1.py`, `part_b2.py`; `part_c.py`; `llm_client.py`, `demo_client.py`, `part_d1_classify.py`,
-`part_d2_extract.py`, `rag.py`, `part_d3_rag.py`, `copilot.py`; `verify_project.py` (self-check); results in `data/` and `outputs/`.
+`part_d2_outputs.py`, `rag.py`, `part_d3_rag.py`, `copilot.py`; `verify_project.py` (self-check); results in `data/` and `outputs/`.
 
 ## Reproduce
 
