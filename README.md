@@ -63,7 +63,7 @@ python part_c.py
 ```bash
 python demo_client.py
 python part_d1_classify.py
-python part_d2_extract.py
+python  part_d2_outputs.py
 python part_d3_rag.py
 python copilot.py
 ```
@@ -363,11 +363,17 @@ Output: `outputs/rag_eval.csv`.
 the feature row is built with the shared `features.build_table` (SQL NULLs converted to NaN), the probability from `test_scores.csv` is checked against a re-score with
 `outputs/churn_model.joblib` (equal to 4 decimals, asserted), the risk band is High at 0.40 or more, Medium at 0.20 or more, otherwise Low, the segment comes from `segments.csv`,
 the top 3 policy chunks are retrieved, and the reply is validated by the Pydantic model `RetentionBrief` plus consistency checks (same subscriber_id and risk_band, real policy file), with the same parse-and-retry as Task 3.
-If the unfiltered top 3 lacks the needed retention chunk, the code retrieves again restricted to `retention_offers_policy.txt` and records `retrieval_fallback` (used for TODO subscribers).
-Output: `outputs/retention_briefs.jsonl`.
+If the unfiltered top 3 results do not contain the required retention policy information, the system performs a second retrieval restricted to `retention_offers_policy.txt` and records the `retrieval_fallback` status.Output: `outputs/retention_briefs.jsonl`.
 
-Valid briefs: TODO of 15. Per risk band: High TODO, Medium TODO, Low TODO. Per recommended action: auto-renew setup call and grace extension TODO; loyalty discount of 15 percent TODO;
-free add-on pack for 2 months TODO; no retention offer TODO. Every brief carries `retention_offers_policy.txt` as its source.
+Valid briefs: 15 of 15. Per risk band: High 11, Medium 4, Low 0.
+
+Per recommended action:
+- Auto-renew setup call and 7-day grace extension: 4
+- Loyalty discount of 15 percent: 2
+- Free add-on pack for 2 months: 5
+- No retention offer: 4
+
+Every brief carries `retention_offers_policy.txt` as its source.
 
 | Rule (from the policy text) | Offer |
 |---|---|
